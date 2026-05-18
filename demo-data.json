@@ -1,0 +1,8 @@
+{
+  "updatedAt": "2026-05-18T00:00:00Z",
+  "items": [
+    { "id": 1, "label": "Offline-Fallback testen", "category": "Offline" },
+    { "id": 2, "label": "Install Prompt beobachten", "category": "Installation" },
+    { "id": 3, "label": "Storage-Nutzung prüfen", "category": "Storage" }
+  ]
+}
