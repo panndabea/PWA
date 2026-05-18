@@ -217,7 +217,7 @@
 
     if (sharePayload.length) {
       elements.shareTargetBanner.classList.remove('hidden');
-      elements.shareTargetBanner.innerHTML = `<strong>Share Target empfangen:</strong><br>${sharePayload.join('<br>')}`;
+      setNoticeContent(elements.shareTargetBanner, 'Share Target empfangen:', sharePayload);
       logGlobal('info', 'Share Target', `Empfangene Daten: ${sharePayload.join(' | ')}`);
     }
 
@@ -233,7 +233,7 @@
         lines.push(`Startquelle: ${source}`);
       }
       elements.protocolBanner.classList.remove('hidden');
-      elements.protocolBanner.innerHTML = `<strong>Launch-Kontext erkannt:</strong><br>${lines.join('<br>')}`;
+      setNoticeContent(elements.protocolBanner, 'Launch-Kontext erkannt:', lines);
       logGlobal('info', 'Launch', lines.join(' | '));
     }
   }
@@ -1120,7 +1120,7 @@
     const supported = features.filter((feature) => feature.detect().available && feature.test);
     logGlobal('info', 'Batch', `${supported.length} unterstützte Features werden nacheinander getestet.`);
     for (const feature of supported) {
-      // Interaktive Berechtigungsdialoge nacheinander, damit der Browser sie akzeptiert.
+      // Viele API-Tests öffnen Berechtigungsdialoge oder UI-Sheets und müssen deshalb sequenziell laufen.
       // eslint-disable-next-line no-await-in-loop
       await runFeatureTest(feature.id);
     }
@@ -1383,6 +1383,20 @@
 
   function delay(ms) {
     return new Promise((resolve) => window.setTimeout(resolve, ms));
+  }
+
+  function setNoticeContent(element, title, lines) {
+    element.replaceChildren();
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    element.appendChild(strong);
+    element.appendChild(document.createElement('br'));
+    lines.forEach((line, index) => {
+      if (index > 0) {
+        element.appendChild(document.createElement('br'));
+      }
+      element.appendChild(document.createTextNode(line));
+    });
   }
 
   function escapeHTML(value) {

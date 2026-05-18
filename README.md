@@ -2,6 +2,8 @@
 
 Eine vollständige Demo-PWA nur mit HTML, CSS und Vanilla JavaScript – ohne Frameworks und ohne Build-Step. Die App dient als „Feature Lab“, um moderne und ältere PWA-/Web-App-Capabilities live in einem Browser oder auf dem Homescreen zu testen.
 
+Die Demo-Oberfläche und Erklärtexte sind bewusst auf Deutsch gehalten.
+
 ## Enthaltene Dateien
 
 - `index.html` – App-Shell, Dashboard, Feature-Karten und UI-Steuerung
