@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f6feb" />
+    <meta name="description" content="PWA Feature Lab – eine Vanilla-JS-Demo zum Testen moderner und klassischer PWA- und Web-APIs." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>PWA Feature Lab</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Vanilla HTML + CSS + JavaScript</p>
+          <h1>PWA Feature Lab</h1>
+          <p class="hero-copy">
+            Teste Installierbarkeit, Offline-Verhalten und viele Web-APIs direkt im aktuellen Browser – ohne Frameworks und ohne Build-Step.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="install-button" class="primary" type="button" disabled>PWA installieren</button>
+          <button id="update-button" type="button" disabled>Update aktivieren</button>
+          <button id="clear-cache-button" type="button">Cache löschen &amp; neu laden</button>
+        </div>
+      </header>
+
+      <section class="notice-grid">
+        <article id="share-target-banner" class="notice hidden" aria-live="polite"></article>
+        <article id="protocol-banner" class="notice hidden" aria-live="polite"></article>
+      </section>
+
+      <section class="dashboard" aria-label="PWA Status">
+        <article class="status-card">
+          <h2>Installierbar</h2>
+          <p id="installability-status" class="status-value">Prüfe…</p>
+          <small id="installability-detail">beforeinstallprompt wird geprüft</small>
+        </article>
+        <article class="status-card">
+          <h2>Standalone</h2>
+          <p id="standalone-status" class="status-value">Prüfe…</p>
+          <small>display-mode / iOS standalone</small>
+        </article>
+        <article class="status-card">
+          <h2>Netzwerk</h2>
+          <p id="network-status" class="status-value">Prüfe…</p>
+          <small id="queue-status">Warteschlange: 0</small>
+        </article>
+        <article class="status-card">
+          <h2>Service Worker</h2>
+          <p id="sw-status" class="status-value">Nicht registriert</p>
+          <small id="sw-detail">Status wird geladen</small>
+        </article>
+        <article class="status-card">
+          <h2>Speicher</h2>
+          <p id="storage-status" class="status-value">Prüfe…</p>
+          <small id="storage-detail">navigator.storage wird geprüft</small>
+        </article>
+        <article class="status-card">
+          <h2>Sicherer Kontext</h2>
+          <p id="secure-status" class="status-value">Prüfe…</p>
+          <small id="secure-detail">HTTPS oder localhost erforderlich</small>
+        </article>
+      </section>
+
+      <section class="controls card-like">
+        <div class="control-group grow">
+          <label for="feature-search">Feature-Suche</label>
+          <input id="feature-search" type="search" placeholder="z. B. Notifications, Kamera, Storage…" />
+        </div>
+        <div class="control-group grow">
+          <span class="control-label">Kategorien</span>
+          <div id="category-filters" class="chips" role="toolbar" aria-label="Feature-Kategorien filtern"></div>
+        </div>
+        <div class="control-group buttons">
+          <button id="test-supported-button" type="button">Alle unterstützten Features testen</button>
+          <button id="reset-data-button" type="button">Demo-Daten zurücksetzen</button>
+          <button id="enqueue-demo-button" type="button">Demo-Request einreihen</button>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <h2>Offline-Daten</h2>
+          <p id="demo-data-status">Noch keine Demo-Daten gespeichert.</p>
+          <button id="save-demo-data-button" type="button">Demo-Daten lokal speichern</button>
+        </article>
+        <article class="info-card">
+          <h2>Service Worker Lifecycle</h2>
+          <ul id="sw-lifecycle-list" class="compact-list">
+            <li>Registrierung: ausstehend</li>
+            <li>Installiert: unbekannt</li>
+            <li>Aktiviert: unbekannt</li>
+            <li>Kontrolliert: unbekannt</li>
+            <li>Cache-Version: unbekannt</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h2>Hinweise</h2>
+          <ul class="compact-list">
+            <li>Viele APIs brauchen HTTPS oder <code>localhost</code>.</li>
+            <li>iOS/Safari unterstützt nicht alle PWA-Features.</li>
+            <li>Push erfordert einen echten Push-Server mit VAPID.</li>
+            <li>Share/File/Protocol Handling hängt stark vom Browser ab.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Feature-Karten</p>
+            <h2>Live Capability Lab</h2>
+          </div>
+          <p class="section-copy">Jede Karte prüft Feature-Support, erklärt Einschränkungen und protokolliert Testergebnisse direkt im UI.</p>
+        </div>
+        <div id="feature-grid" class="feature-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="console-section card-like">
+        <div class="console-header">
+          <div>
+            <p class="eyebrow">Log-Konsole</p>
+            <h2>App-Logs</h2>
+          </div>
+          <button id="clear-logs-button" type="button">Logs löschen</button>
+        </div>
+        <pre id="global-log" class="log-console" aria-live="polite"></pre>
+      </section>
+    </div>
+
+    <input id="file-input-fallback" type="file" class="hidden" multiple />
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
